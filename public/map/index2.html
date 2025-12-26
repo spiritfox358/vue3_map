@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+  <link rel="stylesheet" href="./assets/leaflet.css"/>
+  <style>
+      #map {
+          height: 100vh;
+          width: 100vw;
+      }
+
+      #map::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: radial-gradient(
+                  transparent,
+                  rgba(0, 0, 0, 0.1),
+                  rgba(0, 0, 0, 0.3),
+                  rgba(0, 0, 0, 0.7),
+                  rgba(0, 0, 0, 1)
+          );
+          z-index: 450;
+      }
+  </style>
+</head>
+<script src="./assets/leaflet.js"></script>
+
+<body>
+<div id="map"></div>
+<script>
+  const centerLocation = [36.0614, 103.8342] // 兰州经纬度
+  var map = L.map('map').setView(centerLocation, 13);
+  // mtLayer.setStyle(L.MaptilerStyle.DATAVIZ.DARK);
+  const default_url = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+  const url1 = "http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+  const url2 = "http://{s}.tiles.wmflabs.org/bw-mapnik/{z}/{x}/{y}.png"
+  const url3 = "http://{s}.tile.openstreetmap.de/tiles/osmde/{z}/{x}/{y}.png"
+  const url4 = "http://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png"
+  const url5 = "http://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png"
+  const url6 = "http://tile.openstreetmap.bzh/br/{z}/{x}/{y}.png"
+  L.tileLayer(url5, {
+    maxZoom: 19,
+    attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+
+</script>
+</body>
+</html>
